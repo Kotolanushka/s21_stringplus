@@ -4,10 +4,12 @@ int s21_memcmp(const void *str1, const void *str2, s21_size_t n) {
   const unsigned char *s1 = str1;
   const unsigned char *s2 = str2;
   int result = 0;
-  for (s21_size_t i = 0; i < n; i++) {
+  // Флажочек брейка
+  int br = 1;
+  for (s21_size_t i = 0; i < n && br; i++) {
     if (s1[i] != s2[i]) {
       result = (int)(s1[i] - s2[i]);
-      break;
+      br = 0;
     }
   }
   return result;
@@ -16,10 +18,11 @@ int s21_memcmp(const void *str1, const void *str2, s21_size_t n) {
 void *s21_memchr(const void *str, int c, s21_size_t n) {
   const unsigned char *s = str;
   void *result = s21_NULL;
-  for (s21_size_t i = 0; i < n; i++) {
+  int br = 1;
+  for (s21_size_t i = 0; i < n && br; i++) {
     if (s[i] == (unsigned char)c) {
       result = (void *)(s + i);
-      break;
+      br = 0;
     }
   }
   return result;
@@ -36,10 +39,11 @@ s21_size_t s21_strlen(const char *str) {
 char *s21_strchr(const char *str, int c) {
   char *result = s21_NULL;
   if (str != s21_NULL) {
-    while (*str) {
+    int br = 1;
+    while (*str && br) {
       if (*str == (char)c) {
         result = (char *)str;
-        break;
+        br = 0;
       }
       str++;
     }
@@ -69,16 +73,17 @@ void *s21_memset(void *str, int c, s21_size_t n) {
 
 char *s21_strpbrk(const char *str1, const char *str2) {
   char *result = s21_NULL;
-  while (*str1) {
+  int br = 1;
+  while (*str1 && br) {
     const char *p = str2;
     while (*p) {
       if (*str1 == *p) {
         result = (char *)str1;
-        break;
+        br = 0;
       }
       p++;
     }
-    if (result != s21_NULL) break;
+    if (result != s21_NULL) br = 0;
     str1++;
   }
   return result;
