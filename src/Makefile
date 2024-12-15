@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 CFLAGS=-Wall -Werror -Wextra -std=c11
 LDFLAGS = -lcheck
+=======
+CFLAGS=-Wall -Werror -Wextra -std=c11 -lcheck
+>>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
 
 # перед первым запуском убедиться, что установлены check и lcov ( + gcovr, если понадобится)
 
