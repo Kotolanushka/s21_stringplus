@@ -4,22 +4,12 @@ int s21_memcmp(const void *str1, const void *str2, s21_size_t n) {
   const unsigned char *s1 = str1;
   const unsigned char *s2 = str2;
   int result = 0;
-<<<<<<< HEAD
   s21_size_t i = 0;
   while (i < n && s1[i] == s2[i]) {
     i++;
   }
   if (i < n) {
     result = (int)(s1[i] - s2[i]);
-=======
-  // Флажочек брейка
-  int br = 1;
-  for (s21_size_t i = 0; i < n && br; i++) {
-    if (s1[i] != s2[i]) {
-      result = (int)(s1[i] - s2[i]);
-      br = 0;
-    }
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
   }
   return result;
 }
@@ -27,26 +17,16 @@ int s21_memcmp(const void *str1, const void *str2, s21_size_t n) {
 void *s21_memchr(const void *str, int c, s21_size_t n) {
   const unsigned char *s = str;
   void *result = s21_NULL;
-<<<<<<< HEAD
   s21_size_t i = 0;
   while (i < n && s[i] != (unsigned char)c) {
     i++;
   }
   if (i < n) {
     result = (void *)(s + i);
-=======
-  int br = 1;
-  for (s21_size_t i = 0; i < n && br; i++) {
-    if (s[i] == (unsigned char)c) {
-      result = (void *)(s + i);
-      br = 0;
-    }
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
   }
   return result;
 }
 
-<<<<<<< HEAD
 void *s21_memcpy(void *dest, const void *src, s21_size_t n) {
   unsigned char *d = (unsigned char *)dest;
   const unsigned char *s = (const unsigned char *)src;
@@ -56,8 +36,6 @@ void *s21_memcpy(void *dest, const void *src, s21_size_t n) {
   return dest;
 }
 
-=======
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
 s21_size_t s21_strlen(const char *str) {
   s21_size_t len = 0;
   while (str[len] != '\0') {
@@ -84,18 +62,6 @@ char *s21_strchr(const char *str, int c) {
   return result;
 }
 
-<<<<<<< HEAD
-=======
-void *s21_memcpy(void *dest, const void *src, s21_size_t n) {
-  unsigned char *d = (unsigned char *)dest;
-  const unsigned char *s = (const unsigned char *)src;
-  for (s21_size_t i = 0; i < n; i++) {
-    d[i] = s[i];
-  }
-  return dest;
-}
-
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
 void *s21_memset(void *str, int c, s21_size_t n) {
   unsigned char *s = (unsigned char *)str;
   for (s21_size_t i = 0; i < n; i++) {
@@ -175,19 +141,12 @@ s21_size_t s21_strcspn(const char *str1, const char *str2) {
 }
 
 char *s21_strerror(int errnum) {
-<<<<<<< HEAD
   static char *errors[] = {
 #if defined(__APPLE__) && defined(__MACH__)
       "Undefined error: 0",
 #else
       "Success",
 #endif
-=======
-// список для macOS и других систем
-#if defined(__APPLE__) && defined(__MACH__)
-  static char *macos_errors[] = {
-      "Undefined error: 0",  // Для macOS вместо "Success"
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
       "Operation not permitted",
       "No such file or directory",
       "No such process",
@@ -229,7 +188,6 @@ char *s21_strerror(int errnum) {
       "Directory not empty",
       "Too many levels of symbolic links",
       "Unknown error"};
-<<<<<<< HEAD
 
   static int max_error = sizeof(errors) / sizeof(errors[0]);
 
@@ -237,66 +195,6 @@ char *s21_strerror(int errnum) {
     return errors[errnum];
   }
 
-=======
-  static int macos_max_error = sizeof(macos_errors) / sizeof(macos_errors[0]);
-
-  if (errnum >= 0 && errnum < macos_max_error) {
-    return macos_errors[errnum];
-  }
-
-#else
-  static char *posix_errors[] = {"Success",  // Для POSIX-совместимых систем
-                                 "Operation not permitted",
-                                 "No such file or directory",
-                                 "No such process",
-                                 "Interrupted system call",
-                                 "Input/output error",
-                                 "No such device or address",
-                                 "Argument list too long",
-                                 "Exec format error",
-                                 "Bad file descriptor",
-                                 "No child processes",
-                                 "Resource temporarily unavailable",
-                                 "Cannot allocate memory",
-                                 "Permission denied",
-                                 "Bad address",
-                                 "Block device required",
-                                 "Device or resource busy",
-                                 "File exists",
-                                 "Invalid cross-device link",
-                                 "No such device",
-                                 "Not a directory",
-                                 "Is a directory",
-                                 "Invalid argument",
-                                 "Too many open files in system",
-                                 "Too many open files",
-                                 "Inappropriate ioctl for device",
-                                 "Text file busy",
-                                 "File too large",
-                                 "No space left on device",
-                                 "Illegal seek",
-                                 "Read-only file system",
-                                 "Too many links",
-                                 "Broken pipe",
-                                 "Numerical argument out of domain",
-                                 "Result too large",
-                                 "Resource deadlock avoided",
-                                 "File name too long",
-                                 "No locks available",
-                                 "Function not implemented",
-                                 "Directory not empty",
-                                 "Too many levels of symbolic links",
-                                 "Unknown error"};
-  static int posix_max_error = sizeof(posix_errors) / sizeof(posix_errors[0]);
-
-  if (errnum >= 0 && errnum < posix_max_error) {
-    return posix_errors[errnum];
-  }
-
-#endif
-
-  // Для ошибок вне диапазона
->>>>>>> e2b6081cbe34bcf791aeb42fa85a0fcf0347985f
   static char unknown_error[50];
   snprintf(unknown_error, sizeof(unknown_error), "Unknown error: %d", errnum);
   return unknown_error;
